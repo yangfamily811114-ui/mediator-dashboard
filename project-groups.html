@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專案群組設定 - AI 協調中心</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal 500
+                            600: '#0d9488', // Teal 600
+                            700: '#0f766e', // Teal 700
+                            900: '#134e4a', // Dark Teal
+                        },
+                        surface: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Shared Components -->
+    <script src="components.js"></script>
+</head>
+<body class="bg-surface-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Sidebar Component -->
+    <mediator-sidebar></mediator-sidebar>
+
+    <!-- Main Content -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-slate-400 hover:text-brand-600 transition-colors"><i class="fa-solid fa-arrow-left"></i></a>
+                <div>
+                    <h1 class="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                        企業定價改版 
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-700 border border-green-200 uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> 進行中
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm outline-none flex items-center gap-2">
+                    <i class="fa-solid fa-file-export text-brand-600"></i> 導出 AI 協作報告
+                </button>
+                <button onclick="saveProject()" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm focus:ring-2 focus:ring-brand-400 outline-none flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> 更新專案設定
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="p-8 flex-1 flex flex-col lg:flex-row gap-8 max-w-7xl">
+            
+            <!-- Left Column: Settings Forms -->
+            <div class="flex-1 space-y-6">
+                
+                <!-- Basic Info Card -->
+                <section class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-surface-50">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-brand-500"></i> 基本資訊
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">專案目標 (Project Goal)</label>
+                            <input type="text" value="重構 B2B 企業版訂閱流程與報價系統" class="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all shadow-sm">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">對應客戶 (Target Client)</label>
+                                <input type="text" value="跨國型企業層級客戶" class="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">專案成員 (Line ID Mapping)</label>
+                                <div class="relative">
+                                    <input type="text" value="行銷 (Sarah), 研發 (David)" class="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-500 cursor-not-allowed outline-none shadow-sm" readonly>
+                                    <button class="absolute right-2 top-1/2 -translate-y-1/2 text-brand-600 text-xs font-semibold hover:text-brand-800">管理連結</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expected Benefits Card -->
+                <section class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-surface-50 flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-brand-500"></i> 預期效益
+                        </h2>
+                        <button class="text-xs text-brand-600 font-medium hover:text-brand-700 flex items-center gap-1"><i class="fa-solid fa-plus"></i> 新增項目</button>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 group">
+                                <div class="mt-1"><input type="checkbox" checked class="w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-500"></div>
+                                <input type="text" value="提升企業版訂閱轉換率 15%" class="flex-1 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-slate-50 px-1 py-0.5 text-sm text-slate-700 transition-colors">
+                                <button class="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash-can"></i></button>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <div class="mt-1"><input type="checkbox" class="w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-500"></div>
+                                <input type="text" value="縮短業務人員人工報價流程至 10 分鐘內" class="flex-1 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-slate-50 px-1 py-0.5 text-sm text-slate-700 transition-colors">
+                                <button class="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash-can"></i></button>
+                            </li>
+                            <li class="flex items-start gap-3 group">
+                                <div class="mt-1"><input type="checkbox" class="w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-500"></div>
+                                <input type="text" value="減少因定價不透明導致的客戶流失" class="flex-1 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-slate-50 px-1 py-0.5 text-sm text-slate-700 transition-colors">
+                                <button class="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash-can"></i></button>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Status Tracking Card -->
+                <section class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-surface-50">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-spinner text-brand-500"></i> 當前狀態
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-1/3">
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">當前階段</label>
+                                <div class="relative">
+                                    <select class="w-full appearance-none px-4 py-2 pr-8 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all shadow-sm cursor-pointer">
+                                        <option value="1">需求分析</option>
+                                        <option value="2" selected>開發中</option>
+                                        <option value="3">內部測試中</option>
+                                        <option value="4">準備結案</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+                                    <span>專案整體進度</span>
+                                    <span class="text-brand-600">65%</span>
+                                </div>
+                                <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                    <!-- Progress bar width is 65% -->
+                                    <div class="h-full bg-brand-500 rounded-full transition-all duration-1000" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results & Milestones Card -->
+                <section class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-surface-50">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-medal text-brand-500"></i> 成果紀錄與里程碑
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">專案成果描述</label>
+                            <textarea rows="3" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-700 focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all shadow-sm resize-y" placeholder="請描述目前的實際專案成果...">目前已完成核心 API 的重構，並與行銷部門確認了前端訂閱頁面的文案架構。預計本週五進入 Beta 測試階段。</textarea>
+                        </div>
+
+                        <!-- AI Summarized Milestones -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <label class="block text-sm font-semibold text-slate-700">AI 摘要 重要里程碑</label>
+                                <span class="bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider tooltip" title="Auto-generated from chat history"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto</span>
+                            </div>
+                            <div class="relative border-l-2 border-slate-200 ml-3 pl-5 space-y-4">
+                                <!-- Milestone 1 -->
+                                <div class="relative">
+                                    <div class="absolute -left-[27px] top-1 w-3 h-3 bg-white border-2 border-brand-500 rounded-full"></div>
+                                    <p class="text-xs text-slate-500 mb-0.5">3月12日</p>
+                                    <p class="text-sm text-slate-800 font-medium">解決架構衝突：AI 成功協調了研發與業務關於發布時程的分歧。</p>
+                                </div>
+                                <!-- Milestone 2 -->
+                                <div class="relative">
+                                    <div class="absolute -left-[27px] top-1 w-3 h-3 bg-white border-2 border-brand-500 rounded-full"></div>
+                                    <p class="text-xs text-slate-500 mb-0.5">3月05日</p>
+                                    <p class="text-sm text-slate-800 font-medium">完成首輪需求釐清。確立提升轉換率 15% 為主要目標。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Sidebar Widgets -->
+            <div class="w-full lg:w-80 space-y-6 flex-shrink-0">
+                
+                <!-- Line Integration Widget -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden sticky top-24">
+                    <div class="bg-[#00B900] text-white px-5 py-3 flex items-center justify-between">
+                        <h3 class="font-bold text-sm tracking-wide"><i class="fa-brands fa-line mr-1.5 min-w-4"></i> Line 整合預覽</h3>
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center border border-slate-200 shadow-sm text-2xl text-slate-400">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">連結群組名稱</p>
+                                <p class="text-sm font-bold text-slate-900 truncate">企業定價戰略小組</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3 border-t border-slate-100 pt-4">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-600">已綁定成員</span>
+                                <span class="font-semibold text-slate-900">4 人</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-600">AI 機器人狀態</span>
+                                <span class="text-green-600 font-semibold flex items-center gap-1"><i class="fa-solid fa-circle-check text-xs"></i> 活躍中</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-600">本週介入次數</span>
+                                <span class="bg-brand-100 text-brand-700 px-2 py-0.5 rounded font-bold text-xs">2 次</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full mt-5 py-2 px-4 bg-white border border-[#00B900] text-[#00B900] rounded-lg text-sm font-semibold hover:bg-[#00B900]/5 transition-colors">
+                            管理 Line Webhook
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Generic script for saving notification -->
+    <script>
+        function saveProject() {
+            const notif = document.createElement('div');
+            notif.className = 'fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center gap-3 transform translate-y-10 opacity-0 transition-all duration-300 z-50';
+            notif.innerHTML = `<i class="fa-solid fa-check-circle text-green-400"></i> 專案設定已成功更新。`;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.classList.remove('translate-y-10', 'opacity-0');
+                notif.classList.add('translate-y-0', 'opacity-100');
+            }, 10);
+            
+            setTimeout(() => {
+                notif.classList.remove('translate-y-0', 'opacity-100');
+                notif.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

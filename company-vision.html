@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司願景設定 - AI 協調中心</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal 500
+                            600: '#0d9488', // Teal 600
+                            700: '#0f766e', // Teal 700
+                            900: '#134e4a', // Dark Teal
+                        },
+                        surface: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Shared Components -->
+    <script src="components.js"></script>
+</head>
+<body class="bg-surface-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Sidebar Component -->
+    <mediator-sidebar></mediator-sidebar>
+
+    <!-- Main Content -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-40">
+            <div>
+                <h1 class="text-xl font-semibold text-slate-900">公司願景設定 (The Brain)</h1>
+                <p class="text-xs text-slate-500 mt-0.5">這裡是 AI 的「靈魂座標」，設定 AI 判斷事情的最高準則。</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Actions -->
+                <button id="syncAgentBtn" class="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm focus:ring-2 focus:ring-brand-400 outline-none">
+                    <i class="fa-solid fa-cloud-arrow-up btn-icon"></i> 
+                    <span class="btn-text">儲存並同步至 AI Agent</span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-brand-100 border border-brand-200 flex items-center justify-center text-brand-700 font-bold text-sm cursor-pointer shadow-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="p-8 space-y-8 flex-1 max-w-5xl">
+            
+            <!-- Section 1: AI Background Knowledge -->
+            <section class="bg-white rounded-xl border border-slate-100 shadow-sm p-6 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+                
+                <div class="mb-4 relative z-10">
+                    <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-brand-500"></i> AI 背景知識
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">請輸入公司文化、歷史與核心價值。<span class="text-brand-600 font-medium bg-brand-50 px-2 py-0.5 rounded ml-2">AI 將以此背景作為對話調解的基礎價值觀。</span></p>
+                </div>
+                
+                <div class="relative z-10">
+                    <textarea class="w-full p-4 bg-surface-50 rounded-lg border border-slate-200 text-slate-700 text-sm leading-relaxed focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all resize-y min-h-[160px]" placeholder="例如：本公司成立於 2010 年，始終秉持著「技術創新，服務至上」的理念。我們相信跨部門的透明溝通是克服挑戰的關鍵...">本公司成立於 2010 年，我們深信技術的力量能改變商業運作的模式。
+我們的核心理念是「客戶成功，我們才算成功」。在面對產品開發與市場推進的兩難時，我們傾向選擇能長遠維持客戶信任的方案。我們鼓勵所有部門保持開放心態，將問題攤在陽光下討論，而不是建立穀倉效應（Silo Effect）。</textarea>
+                </div>
+            </section>
+
+            <!-- Section 2: Core Vision List -->
+            <section class="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-brand-500"></i> 核心願景清單
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">條列式的最高指導原則，AI 會依此排定建議的優先順序。</p>
+                    </div>
+                    <button class="px-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-sm font-medium hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus text-xs"></i> 新增願景
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Item 1 -->
+                    <div class="group flex items-start gap-4 p-4 rounded-lg border border-slate-100 bg-white hover:border-brand-200 hover:shadow-sm transition-all relative">
+                        <div class="mt-1 text-slate-300 cursor-move hover:text-brand-500">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <input type="text" value="以客為尊 (Customer Centricity)" class="w-full md:w-1/2 font-semibold text-slate-800 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none transition-colors px-1 py-0.5">
+                            <textarea rows="2" class="w-full text-sm text-slate-600 bg-transparent border border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-white rounded transition-colors resize-none px-2 py-1">優先考量無縫的使用者體驗，避免功能過剩。如有衝突，使用者體驗大於短期營收。</textarea>
+                        </div>
+                        <button class="text-slate-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 mt-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="group flex items-start gap-4 p-4 rounded-lg border border-slate-100 bg-white hover:border-brand-200 hover:shadow-sm transition-all relative">
+                        <div class="mt-1 text-slate-300 cursor-move hover:text-brand-500">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <input type="text" value="跨部門敏捷 (Cross-Functional Agility)" class="w-full md:w-1/2 font-semibold text-slate-800 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none transition-colors px-1 py-0.5">
+                            <textarea rows="2" class="w-full text-sm text-slate-600 bg-transparent border border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-white rounded transition-colors resize-none px-2 py-1">打破工程、行銷和業務部門間的隔閡，以提供統一的更新。資訊必須透明，杜絕隱藏技術債或客戶抱怨。</textarea>
+                        </div>
+                        <button class="text-slate-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 mt-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="group flex items-start gap-4 p-4 rounded-lg border border-slate-100 bg-white hover:border-brand-200 hover:shadow-sm transition-all relative">
+                        <div class="mt-1 text-slate-300 cursor-move hover:text-brand-500">
+                            <i class="fa-solid fa-grip-vertical"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <input type="text" value="永續成長 (Sustainable Growth)" class="w-full md:w-1/2 font-semibold text-slate-800 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none transition-colors px-1 py-0.5">
+                            <textarea rows="2" class="w-full text-sm text-slate-600 bg-transparent border border-transparent hover:border-slate-200 focus:border-brand-500 focus:outline-none focus:bg-white rounded transition-colors resize-none px-2 py-1">專注於留住高價值企業客戶。系統穩定性與資料安全不容妥協，任何功能上線前必須通過嚴格測試。</textarea>
+                        </div>
+                        <button class="text-slate-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 mt-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Document Upload -->
+            <section class="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
+                <div class="mb-4">
+                    <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-up text-brand-500"></i> 公司知識庫上傳
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">上傳公司手冊或品牌指南 (PDF/Docx)，AI 代理將自動解析並納入內部知識庫以供調解時參考。</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6">
+                    <!-- Drag and Drop Zone -->
+                    <div class="flex-1 border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl bg-surface-50 hover:bg-brand-50 transition-colors flex flex-col items-center justify-center p-8 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-400 group-hover:text-brand-600 group-hover:scale-110 transition-all mb-4">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700 mb-1">點擊或拖曳檔案至此區域上傳</p>
+                        <p class="text-xs text-slate-500">支援 .pdf, .docx (最大 10MB)</p>
+                    </div>
+
+                    <!-- Uploaded Files List -->
+                    <div class="w-full md:w-72 bg-slate-50 rounded-xl p-4 border border-slate-100">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">已解析文件 (2)</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                <i class="fa-solid fa-file-pdf text-red-500 text-xl mt-0.5"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-medium text-slate-800 truncate">2026_員工手冊_v2.pdf</p>
+                                    <p class="text-xs text-green-600 flex items-center gap-1 mt-0.5"><i class="fa-solid fa-check-circle"></i> 已同步至知識庫</p>
+                                </div>
+                                <button class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                <i class="fa-solid fa-file-word text-blue-600 text-xl mt-0.5"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-medium text-slate-800 truncate">品牌溝通準則_Draft.docx</p>
+                                    <p class="text-xs text-green-600 flex items-center gap-1 mt-0.5"><i class="fa-solid fa-check-circle"></i> 已同步至知識庫</p>
+                                </div>
+                                <button class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Page Specific Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const syncBtn = document.getElementById('syncAgentBtn');
+            const btnIcon = syncBtn.querySelector('.btn-icon');
+            const btnText = syncBtn.querySelector('.btn-text');
+
+            syncBtn.addEventListener('click', () => {
+                // Set loading state
+                syncBtn.classList.add('opacity-80', 'cursor-not-allowed');
+                syncBtn.classList.remove('hover:bg-brand-700');
+                btnIcon.className = 'fa-solid fa-circle-notch fa-spin btn-icon';
+                btnText.textContent = '同步中...';
+
+                // Simulate network request
+                setTimeout(() => {
+                    // Success state
+                    btnIcon.className = 'fa-solid fa-check btn-icon';
+                    btnText.textContent = '已同步';
+                    syncBtn.classList.remove('bg-brand-600');
+                    syncBtn.classList.add('bg-green-600');
+
+                    // Show micro-notification overlay
+                    showNotification('公司願景與背景知識已成功更新至 AI 代理！');
+
+                    // Reset button after a delay
+                    setTimeout(() => {
+                        syncBtn.classList.remove('opacity-80', 'cursor-not-allowed', 'bg-green-600');
+                        syncBtn.classList.add('hover:bg-brand-700', 'bg-brand-600');
+                        btnIcon.className = 'fa-solid fa-cloud-arrow-up btn-icon';
+                        btnText.textContent = '儲存並同步至 AI Agent';
+                    }, 2500);
+
+                }, 1500);
+            });
+
+            function showNotification(msg) {
+                const notif = document.createElement('div');
+                notif.className = 'fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center gap-3 transform translate-y-10 opacity-0 transition-all duration-300 z-50';
+                notif.innerHTML = `<i class="fa-solid fa-check-circle text-green-400"></i> ${msg}`;
+                document.body.appendChild(notif);
+                
+                setTimeout(() => {
+                    notif.classList.remove('translate-y-10', 'opacity-0');
+                    notif.classList.add('translate-y-0', 'opacity-100');
+                }, 10);
+                
+                setTimeout(() => {
+                    notif.classList.remove('translate-y-0', 'opacity-100');
+                    notif.classList.add('translate-y-10', 'opacity-0');
+                    setTimeout(() => notif.remove(), 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

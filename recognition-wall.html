@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>榮譽牆 - AI 協調中心</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal 500
+                            600: '#0d9488', // Teal 600
+                            700: '#0f766e', // Teal 700
+                            900: '#134e4a', // Dark Teal
+                        },
+                        surface: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                        },
+                        gold: {
+                            50: '#fbf8f1',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Shared Components -->
+    <script src="components.js"></script>
+    <style>
+        .feed-container {
+            max-height: calc(100vh - 400px);
+            min-height: 400px;
+        }
+        /* Custom scrollbar for the feed */
+        .feed-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .feed-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .feed-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background-color: #f1f5f9;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Sidebar Component -->
+    <mediator-sidebar></mediator-sidebar>
+
+    <!-- Main Content -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-40">
+            <div>
+                <h1 class="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-award text-gold-500"></i> 榮譽牆總覽
+                </h1>
+                <p class="text-xs text-slate-500 mt-0.5">慶祝跨部門協作的成功，建立正向循環的企業文化。</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Metrics Toggle -->
+                <div class="bg-slate-100 p-1 rounded-lg flex text-sm font-medium">
+                    <button class="px-4 py-1.5 bg-white text-brand-700 shadow-sm rounded-md transition-all">本月</button>
+                    <button class="px-4 py-1.5 text-slate-500 hover:text-slate-900 transition-all rounded-md">年度</button>
+                </div>
+                <!-- Profile -->
+                <div class="w-8 h-8 rounded-full bg-brand-100 border border-brand-200 flex items-center justify-center text-brand-700 font-bold text-sm cursor-pointer shadow-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="p-8 flex-1 flex flex-col lg:flex-row gap-8 max-w-7xl">
+            
+            <!-- Left Column: Leaderboard & Feed -->
+            <div class="flex-1 space-y-8 flex flex-col">
+                
+                <!-- Leaderboard Section -->
+                <section>
+                    <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4 pl-1">Top 貢獻者榜單</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Rank 1 Card -->
+                        <div class="bg-gradient-to-br from-gold-50 to-white rounded-xl border border-gold-100 shadow-sm p-5 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 cursor-pointer">
+                            <div class="absolute -right-4 -top-4 text-gold-100/50 text-8xl transition-transform group-hover:scale-110">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            
+                            <div class="relative z-10 text-center flex flex-col items-center">
+                                <div class="w-16 h-16 rounded-full border-4 border-gold-400 bg-white p-0.5 mb-3 shadow-md relative">
+                                    <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=0D8ABC&color=fff&rounded=true" alt="Sarah" class="w-full h-full rounded-full">
+                                    <div class="absolute -bottom-2 -right-2 bg-gold-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-sm">1</div>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-lg">Sarah Chen</h3>
+                                <p class="text-xs font-semibold text-gold-600 mb-4 tracking-wide">🏆 跨部門協作王</p>
+                                
+                                <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-gold-200 shadow-sm">
+                                    <i class="fa-solid fa-heart text-red-500 text-xs"></i>
+                                    <span class="text-sm font-bold text-slate-700">42 <span class="text-xs font-normal text-slate-500 ml-0.5">次感謝</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rank 2 Card -->
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 cursor-pointer">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-8xl transition-transform group-hover:scale-110">
+                                <i class="fa-solid fa-life-ring"></i>
+                            </div>
+                            
+                            <div class="relative z-10 text-center flex flex-col items-center">
+                                <div class="w-14 h-14 rounded-full border-4 border-slate-300 bg-white p-0.5 mb-3 shadow-sm relative">
+                                    <img src="https://ui-avatars.com/api/?name=David+W&background=4F46E5&color=fff&rounded=true" alt="David" class="w-full h-full rounded-full">
+                                    <div class="absolute -bottom-2 -right-2 bg-slate-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-sm">2</div>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-base">David W.</h3>
+                                <p class="text-xs font-semibold text-blue-600 mb-4 tracking-wide">🛡️ 最強救援手</p>
+                                
+                                <div class="inline-flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
+                                    <i class="fa-solid fa-heart text-red-400 text-xs"></i>
+                                    <span class="text-sm font-bold text-slate-700">28 <span class="text-xs font-normal text-slate-500 ml-0.5">次感謝</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rank 3 Card -->
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 cursor-pointer">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-8xl transition-transform group-hover:scale-110">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            
+                            <div class="relative z-10 text-center flex flex-col items-center">
+                                <div class="w-14 h-14 rounded-full border-4 border-amber-600/50 bg-white p-0.5 mb-3 shadow-sm relative">
+                                    <img src="https://ui-avatars.com/api/?name=Alex+M&background=C026D3&color=fff&rounded=true" alt="Alex" class="w-full h-full rounded-full">
+                                    <div class="absolute -bottom-2 -right-2 bg-amber-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-sm">3</div>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-base">Alex M.</h3>
+                                <p class="text-xs font-semibold text-amber-600 mb-4 tracking-wide">🤝 共識凝聚大師</p>
+                                
+                                <div class="inline-flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
+                                    <i class="fa-solid fa-heart text-red-400 text-xs"></i>
+                                    <span class="text-sm font-bold text-slate-700">19 <span class="text-xs font-normal text-slate-500 ml-0.5">次感謝</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Recognition Feed Section -->
+                <section class="flex-1 flex flex-col min-h-0 bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 bg-surface-50 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-rss text-brand-500"></i> 實時感謝動態流
+                        </h2>
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                    </div>
+
+                    <div class="p-6 overflow-y-auto feed-container space-y-2">
+                        
+                        <!-- Feed Item 1 -->
+                        <div class="timeline-item relative pl-2 pb-6">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative z-10 ml-8">
+                                <!-- Connection avatars -->
+                                <div class="absolute -left-12 top-2 flex flex-col items-center gap-1 bg-white py-1">
+                                    <img src="https://ui-avatars.com/api/?name=Kevin+L&background=10B981&color=fff&rounded=true" class="w-8 h-8 rounded-full shadow-sm" title="From: Kevin (Sales)">
+                                    <i class="fa-solid fa-arrow-down text-[10px] text-slate-300"></i>
+                                    <img src="https://ui-avatars.com/api/?name=David+W&background=4F46E5&color=fff&rounded=true" class="w-8 h-8 rounded-full shadow-sm" title="To: David (R&D)">
+                                </div>
+
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm font-bold text-slate-800">業務部 (Kevin)</span>
+                                        <span class="text-xs text-slate-500">感謝了</span>
+                                        <span class="text-sm font-bold text-brand-700">研發部 (David)</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">10 分鐘前</span>
+                                </div>
+                                
+                                <div class="bg-brand-50/50 rounded-lg p-3 border-l-2 border-brand-400 mb-3">
+                                    <p class="text-sm text-slate-700 leading-relaxed italic">
+                                        「感謝研發部的 David 在連假期間緊急修復了付款 API，確保我們這個月最大客戶的專案能準時上線！太神啦！」
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="inline-flex items-center gap-1 bg-purple-100 text-purple-700 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI 自動提取
+                                        </span>
+                                        <span class="text-xs font-semibold text-slate-400 ml-1">#企業定價改版</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1 text-xs font-semibold group">
+                                            <i class="fa-solid fa-heart transition-transform group-hover:scale-125"></i> 12
+                                        </button>
+                                        <button class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1 text-xs font-semibold group">
+                                            <i class="fa-solid fa-hands-clapping transition-transform group-hover:scale-125"></i> 5
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed Item 2 -->
+                        <div class="timeline-item relative pl-2 pb-6">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative z-10 ml-8">
+                                <div class="absolute -left-12 top-2 flex flex-col items-center gap-1 bg-white py-1">
+                                    <img src="https://ui-avatars.com/api/?name=David+W&background=4F46E5&color=fff&rounded=true" class="w-8 h-8 rounded-full shadow-sm" title="From: David (R&D)">
+                                    <i class="fa-solid fa-arrow-down text-[10px] text-slate-300"></i>
+                                    <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=0D8ABC&color=fff&rounded=true" class="w-8 h-8 rounded-full shadow-sm ring-2 ring-gold-400 ring-offset-1" title="To: Sarah (Marketing)">
+                                </div>
+
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm font-bold text-slate-800">研發部 (David)</span>
+                                        <span class="text-xs text-slate-500">感謝了</span>
+                                        <span class="text-sm font-bold text-gold-600 flex items-center gap-1">行銷部 (Sarah) <i class="fa-solid fa-crown text-[10px]"></i></span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">昨天 14:30</span>
+                                </div>
+                                
+                                <div class="bg-brand-50/50 rounded-lg p-3 border-l-2 border-brand-400 mb-3">
+                                    <p class="text-sm text-slate-700 leading-relaxed italic">
+                                        「Sarah 幫忙把技術規格書翻譯成人話給客戶聽，省去了我們無數次重新解釋的工程...跨域溝通天后！」
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="inline-flex items-center gap-1 bg-purple-100 text-purple-700 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI 自動提取
+                                        </span>
+                                        <span class="text-xs font-semibold text-slate-400 ml-1">#Q3產品發表</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-red-500 hover:text-red-600 transition-colors flex items-center gap-1 text-xs font-semibold group">
+                                            <i class="fa-solid fa-heart transition-transform group-active:scale-125"></i> 24
+                                        </button>
+                                        <button class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1 text-xs font-semibold group">
+                                            <i class="fa-solid fa-hands-clapping transition-transform group-hover:scale-125"></i> 8
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed Item 3 -->
+                        <div class="timeline-item relative pl-2 pb-2">
+                            <div class="timeline-line"></div>
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-5 relative z-10 ml-8">
+                                <div class="absolute -left-12 top-2 flex flex-col items-center gap-1 bg-white py-1 opacity-50">
+                                    <img src="https://ui-avatars.com/api/?name=Alex+M&background=C026D3&color=fff&rounded=true" class="w-8 h-8 rounded-full shadow-sm" title="From: Alex (HR)">
+                                    <i class="fa-solid fa-arrow-down text-[10px] text-slate-300"></i>
+                                    <div class="w-8 h-8 rounded-full shadow-sm bg-slate-200 border-2 border-white flex items-center justify-center text-xs text-slate-500 font-bold">+2</div>
+                                </div>
+
+                                <div class="flex justify-between items-center mb-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm font-bold text-slate-800">人資部 (Alex)</span>
+                                        <span class="text-xs text-slate-500">對全體驗提交了感謝</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">2 天前</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-2">
+                                    「這週的跨部門共識營非常成功，感謝大家的投入！」<br>
+                                    <span class="text-[10px] uppercase tracking-wide font-semibold mt-2 inline-block"><i class="fa-solid fa-check text-green-500"></i> 由管理員手動審核發布</span>
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Insights & Settings -->
+            <div class="w-full lg:w-80 space-y-6 flex-shrink-0">
+                
+                <!-- Insights Card -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-surface-50">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-blue-500"></i> 協作數據分析
+                        </h3>
+                    </div>
+                    <div class="p-5">
+                        <div class="text-center mb-6">
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">本月跨部門感謝總數</p>
+                            <p class="text-4xl font-bold text-brand-600">156</p>
+                            <p class="text-xs text-green-600 font-semibold mt-1 flex justify-center items-center gap-1">
+                                <i class="fa-solid fa-arrow-trend-up"></i> 提升 20% 溝通效率
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 border-t border-slate-100 pt-5">
+                            <h4 class="text-xs font-semibold text-slate-700 mb-2">最高頻率互助流向</h4>
+                            
+                            <!-- Heatmap item 1 -->
+                            <div class="flex flex-col gap-1.5 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                                <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-laptop-code text-blue-500"></i> 研發</span>
+                                    <i class="fa-solid fa-arrow-right-long text-slate-300"></i>
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar text-red-500"></i> 業務</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-1.5">
+                                    <div class="bg-brand-500 h-1.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <div class="text-[10px] text-right text-slate-400 font-semibold">42 次</div>
+                            </div>
+
+                            <!-- Heatmap item 2 -->
+                            <div class="flex flex-col gap-1.5 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                                <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-bullhorn text-purple-500"></i> 行銷</span>
+                                    <i class="fa-solid fa-arrow-right-long text-slate-300"></i>
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-laptop-code text-blue-500"></i> 研發</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-1.5">
+                                    <div class="bg-brand-400 h-1.5 rounded-full" style="width: 60%"></div>
+                                </div>
+                                <div class="text-[10px] text-right text-slate-400 font-semibold">28 次</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Card -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden sticky top-24">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-surface-50">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-slate-500"></i> 後台管理設定
+                        </h3>
+                    </div>
+                    
+                    <div class="p-5 space-y-6">
+                        <!-- Toggle Config -->
+                        <div>
+                            <p class="text-sm font-semibold text-slate-700 mb-3">AI 提取發布規則</p>
+                            
+                            <label class="flex items-center justify-between cursor-pointer group mb-3">
+                                <span class="text-sm text-slate-600 group-hover:text-slate-900 transition-colors">自動過濾並發布</span>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only" checked>
+                                    <div class="block bg-brand-500 w-10 h-6 rounded-full transition-colors box-border"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition transform translate-x-4"></div>
+                                </div>
+                            </label>
+                            
+                            <label class="flex items-center justify-between cursor-pointer group">
+                                <span class="text-sm text-slate-600 group-hover:text-slate-900 transition-colors">需管理員審核後發布</span>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only">
+                                    <div class="block bg-slate-200 w-10 h-6 rounded-full transition-colors box-border"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Rewards Config -->
+                        <div class="pt-5 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-3">
+                                <p class="text-sm font-semibold text-slate-700">獎勵機制連動</p>
+                                <span class="text-[10px] font-bold bg-green-100 text-green-700 px-1.5 py-0.5 rounded tracking-wider uppercase">啟用中</span>
+                            </div>
+                            
+                            <div class="bg-gold-50 border border-gold-200 p-3 rounded-lg flex items-start gap-3">
+                                <i class="fa-solid fa-gift text-gold-500 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-800 mb-1">預設里程碑獎勵</p>
+                                    <p class="text-xs text-slate-600 text-balance leading-relaxed">每獲得 <span class="font-bold text-brand-600">10 個感謝</span> 可自動換取 1 張星巴克電子咖啡券。</p>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-4 py-2 px-4 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm outline-none">
+                                編輯獎勵組合
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple toggle switch logic for visual feedback
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const bg = this.nextElementSibling;
+                const dot = bg.nextElementSibling;
+                if(this.checked) {
+                    bg.classList.replace('bg-slate-200', 'bg-brand-500');
+                    dot.classList.add('translate-x-4');
+                    
+                    // Uncheck sibling if they act like radios (rule setting)
+                    const parent = this.closest('.space-y-6');
+                    const siblings = parent.querySelectorAll('input[type="checkbox"]');
+                    siblings.forEach(sib => {
+                        if(sib !== this && sib.checked) {
+                            sib.checked = false;
+                            const sBg = sib.nextElementSibling;
+                            const sDot = sBg.nextElementSibling;
+                            sBg.classList.replace('bg-brand-500', 'bg-slate-200');
+                            sDot.classList.remove('translate-x-4');
+                        }
+                    });
+                } else {
+                    bg.classList.replace('bg-brand-500', 'bg-slate-200');
+                    dot.classList.remove('translate-x-4');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

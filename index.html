@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 協調中心管理員</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal 500
+                            600: '#0d9488', // Teal 600
+                            700: '#0f766e', // Teal 700
+                            900: '#134e4a', // Dark Teal
+                        },
+                        surface: {
+                            50: '#f8fafc', // Light slate background
+                            100: '#f1f5f9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Shared Components -->
+    <script src="components.js"></script>
+</head>
+<body class="bg-surface-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Sidebar Component -->
+    <mediator-sidebar></mediator-sidebar>
+
+    <!-- Main Content -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-40">
+            <div>
+                <h1 class="text-xl font-semibold text-slate-900">儀表板總覽</h1>
+                <p class="text-xs text-slate-500 mt-0.5">歡迎回來，管理員。這是今日 AI 協調的摘要。</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Search -->
+                <div class="relative group">
+                    <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-brand-600 transition-colors"></i>
+                    <input type="text" placeholder="搜尋群組、使用者..." class="pl-10 pr-4 py-2 bg-surface-100 border-transparent rounded-full text-sm focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all w-64">
+                </div>
+                
+                <!-- Notification -->
+                <button class="relative text-slate-400 hover:text-slate-600 transition-colors">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-pulse-slow"></span>
+                </button>
+                
+                <!-- Profile -->
+                <div class="w-8 h-8 rounded-full bg-brand-100 border border-brand-200 flex items-center justify-center text-brand-700 font-bold text-sm cursor-pointer shadow-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8 space-y-6 flex-1">
+            
+            <!-- Top Row: Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="metric-card bg-white rounded-xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="text-brand-600 bg-brand-50 w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-compass text-lg"></i>
+                        </div>
+                        <span class="flex items-center gap-1 text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                            <i class="fa-solid fa-arrow-trend-up"></i> 2.4%
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-500 text-sm font-medium mb-1">公司願景契合度</h3>
+                        <div class="text-3xl font-bold text-slate-900">85<span class="text-2xl text-slate-400">%</span></div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="metric-card bg-white rounded-xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="text-blue-600 bg-blue-50 w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-500 text-sm font-medium mb-1">活躍專案</h3>
+                        <div class="flex items-baseline gap-3">
+                            <div class="text-3xl font-bold text-slate-900">12</div>
+                            <div class="text-xs font-medium text-red-500 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-exclamation"></i> 3 高風險
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="metric-card bg-white rounded-xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="text-purple-600 bg-purple-50 w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-handshake-angle text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-500 text-sm font-medium mb-1">跨部門協作</h3>
+                        <div class="flex items-baseline gap-3">
+                            <div class="text-3xl font-bold text-slate-900">156</div>
+                            <div class="text-xs font-medium text-slate-400">本週互動次數</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="metric-card bg-white rounded-xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="text-amber-500 bg-amber-50 w-10 h-10 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-trophy text-lg"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">本月最佳協助者</span>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=0D8ABC&color=fff&rounded=true" alt="Sarah Chen" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Sarah Chen</div>
+                            <div class="text-xs text-slate-500">行銷與工程部</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Row: Main Feature Table -->
+            <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-slate-900">專案群組狀態</h2>
+                    <button class="text-sm text-brand-600 font-medium hover:text-brand-700 transition-colors">檢視所有群組 <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/50 text-slate-500 text-xs uppercase tracking-wider">
+                                <th class="px-6 py-4 font-medium">群組名稱</th>
+                                <th class="px-6 py-4 font-medium">成員</th>
+                                <th class="px-6 py-4 font-medium">目前目標</th>
+                                <th class="px-6 py-4 font-medium text-center">AI 健康狀態</th>
+                                <th class="px-6 py-4 font-medium">上次介入時間</th>
+                                <th class="px-6 py-4 font-medium text-right">動作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-[#00B900]/10 text-[#00B900] flex items-center justify-center">
+                                            <i class="fa-brands fa-line text-lg"></i>
+                                        </div>
+                                        <span class="font-medium text-slate-900">Q3 產品發表</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex -space-x-2">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=JS&background=random" alt="">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=AM&background=random" alt="">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=KL&background=random" alt="">
+                                        <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-xs text-slate-500 font-medium">+4</div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-slate-600">確認上市策略</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                        已對齊
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500 text-xs">今天 10:42 AM<br><span class="text-slate-400">已總結會議</span></td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-slate-400 hover:text-brand-600 transition-colors opacity-0 group-hover:opacity-100 p-1">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-[#00B900]/10 text-[#00B900] flex items-center justify-center">
+                                            <i class="fa-brands fa-line text-lg"></i>
+                                        </div>
+                                        <span class="font-medium text-slate-900">API V2 整合</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex -space-x-2">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=RT&background=random" alt="">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=EW&background=random" alt="">
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-slate-600">解決舊資料庫連線問題</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-50 text-yellow-700 border border-yellow-200">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                                        偏離
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500 text-xs">昨天<br><span class="text-slate-400">已標記模糊用語</span></td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-slate-400 hover:text-brand-600 transition-colors opacity-0 group-hover:opacity-100 p-1">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-[#00B900]/10 text-[#00B900] flex items-center justify-center">
+                                            <i class="fa-brands fa-line text-lg"></i>
+                                        </div>
+                                        <span class="font-medium text-slate-900">企業定價改版</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex -space-x-2">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=PL&background=random" alt="">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=MN&background=random" alt="">
+                                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://ui-avatars.com/api/?name=XJ&background=random" alt="">
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-slate-600">敲定折扣級距</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                        偵測到衝突
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500 text-xs">2 小時前<br><span class="text-slate-400 text-red-500"><i class="fa-solid fa-shield-halved"></i> 緩解中</span></td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-slate-400 hover:text-brand-600 transition-colors opacity-0 group-hover:opacity-100 p-1">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Strategic Settings -->
+            <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-6 relative overflow-hidden">
+                <!-- Decorative background element -->
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-brand-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+                
+                <div class="flex items-center justify-between mb-4 relative z-10">
+                    <div>
+                        <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-brand-500"></i> 公司願景與策略目標
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-1">AI 協調員會使用此上下文來對齊對話並偵測偏離情況。</p>
+                    </div>
+                    <button id="editVisionBtn" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 hover:text-brand-600 transition-colors shadow-sm focus:ring-2 focus:ring-brand-200 outline-none">
+                        <i class="fa-solid fa-pen mr-1.5"></i> 編輯目標
+                    </button>
+                    <button id="saveVisionBtn" class="hidden px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm focus:ring-2 focus:ring-brand-400 outline-none">
+                        <i class="fa-solid fa-check mr-1.5"></i> 儲存變更
+                    </button>
+                </div>
+
+                <div class="relative z-10 mt-4">
+                    <div id="visionDisplay" class="p-4 bg-slate-50 rounded-lg border border-slate-100 text-slate-700 text-sm leading-relaxed prose prose-slate">
+                        <ul class="list-disc pl-4 space-y-2">
+                            <li><strong>以客為尊：</strong>優先考量無縫的使用者體驗，避免功能過剩。</li>
+                            <li><strong>跨部門敏捷：</strong>打破工程、行銷和業務部門間的隔閡，以提供統一的更新。</li>
+                            <li><strong>永續成長：</strong>透過確保穩健且可擴展的基礎架構，專注於留住高價值企業客戶。</li>
+                        </ul>
+                    </div>
+                    <textarea id="visionEditor" class="hidden w-full p-4 bg-white rounded-lg border border-brand-300 text-slate-700 text-sm leading-relaxed focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all resize-y min-h-[140px] shadow-inner" placeholder="在此輸入公司策略目標...">
+- 以客為尊：優先考量無縫的使用者體驗，避免功能過剩。
+- 跨部門敏捷：打破工程、行銷和業務部門間的隔閡，以提供統一的更新。
+- 永續成長：透過確保穩健且可擴展的基礎架構，專注於留住高價值企業客戶。
+                    </textarea>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

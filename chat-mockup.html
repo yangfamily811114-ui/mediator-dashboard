@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 協調中心 - 聊天模擬介面</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        line: {
+                            green: '#00B900',
+                            bg: '#7494C0', // Standard Line chat background color
+                            msgLeft: '#FFFFFF',
+                            msgRight: '#85E249',
+                        },
+                        ai: {
+                            bg: '#F3E8FF', // Purple 100
+                            border: '#D8B4FE', // Purple 300
+                            text: '#6B21A8', // Purple 800
+                            btn: '#9333EA', // Purple 600
+                            btnHover: '#7E22CE', // Purple 700
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Scrollbar for Chat Area */
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+        
+        /* Message Bubble Tail - Left */
+        .msg-left::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -6px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-right: 8px solid #FFFFFF;
+            border-bottom: 6px solid transparent;
+        }
+        
+        /* Mobile simulator wrapper for desktop view */
+        .mobile-wrapper {
+            width: 100%;
+            max-width: 414px; /* iPhone Max width */
+            height: 850px;
+            max-height: 100vh;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 640px) {
+            .mobile-wrapper {
+                height: 850px;
+                border-radius: 40px;
+                border: 8px solid #1f2937; /* Dark slate mock bezel */
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Mobile Device Simulator -->
+    <div class="mobile-wrapper bg-line-bg flex flex-col font-sans">
+        
+        <!-- Header Bar -->
+        <header class="bg-[#2D333B] text-white px-4 py-3 flex items-center justify-between shadow-md z-10 sticky top-0">
+            <div class="flex items-center gap-3">
+                <button class="text-white hover:bg-white/10 p-2 -ml-2 rounded-full transition-colors">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <h1 class="font-semibold text-[17px] leading-tight truncate">阿波羅計畫 (跨部門)</h1>
+                    <p class="text-xs text-gray-300 truncate"><i class="fa-solid fa-user-group text-[10px] mr-1"></i> 成員：行銷部、研發部、業務部</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button class="text-white hover:bg-white/10 w-9 h-9 rounded-full transition-colors flex items-center justify-center">
+                    <i class="fa-solid fa-phone text-[15px]"></i>
+                </button>
+                <button class="text-white hover:bg-white/10 w-9 h-9 rounded-full transition-colors flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-[17px]"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="flex-1 overflow-y-auto chat-scroll p-4 space-y-5 pb-6">
+            
+            <!-- Time Indicator -->
+            <div class="flex justify-center my-2">
+                <div class="bg-black/20 text-white text-[11px] font-medium px-3 py-1 rounded-full backdrop-blur-sm">
+                    今天
+                </div>
+            </div>
+
+            <!-- Message 1: Alex (Sales) -->
+            <div class="flex items-start gap-2.5">
+                <img src="https://ui-avatars.com/api/?name=Alex+Sales&background=E55353&color=fff&rounded=true" alt="Alex" class="w-10 h-10 rounded-full shadow-sm select-none">
+                <div class="flex flex-col max-w-[75%]">
+                    <span class="text-xs text-white/90 mb-1 ml-1 font-medium drop-shadow-sm">業務部 - Alex</span>
+                    <div class="relative bg-line-msgLeft text-[#111111] px-3.5 py-2.5 rounded-[18px] rounded-tl-sm shadow-sm msg-left text-[15px] leading-snug">
+                        客戶要求這個新功能必須在星期五前完成，否則他們會取消合約。我們必須趕快發布。
+                    </div>
+                    <span class="text-[10px] text-white/70 ml-1 mt-1 font-medium">上午 10:14</span>
+                </div>
+            </div>
+
+            <!-- Message 2: Ben (R&D) -->
+            <div class="flex items-start gap-2.5">
+                <img src="https://ui-avatars.com/api/?name=Ben+Dev&background=3399FF&color=fff&rounded=true" alt="Ben" class="w-10 h-10 rounded-full shadow-sm select-none">
+                <div class="flex flex-col max-w-[75%]">
+                    <span class="text-xs text-white/90 mb-1 ml-1 font-medium drop-shadow-sm">研發部 - Ben</span>
+                    <div class="relative bg-line-msgLeft text-[#111111] px-3.5 py-2.5 rounded-[18px] rounded-tl-sm shadow-sm msg-left text-[15px] leading-snug">
+                        那是不可能的。我們甚至還沒敲定 API 規格。勉強上線會讓整個資料庫崩潰。我們至少還需要兩週時間。
+                    </div>
+                    <span class="text-[10px] text-white/70 ml-1 mt-1 font-medium">上午 10:16</span>
+                </div>
+            </div>
+
+            <!-- AI Intervention Bubble -->
+            <div class="w-full flex justify-center py-2 animate-pulse" style="animation-iteration-count: 1; animation-duration: 2s;">
+                <div class="w-[95%] bg-ai-bg border border-ai-border rounded-xl shadow-md overflow-hidden flex flex-col relative">
+                    <!-- AI Header -->
+                    <div class="bg-ai-btn text-white px-3 py-2 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center animate-spin" style="animation-duration: 4s;">
+                                <i class="fa-solid fa-robot text-xs text-white"></i>
+                            </div>
+                            <span class="text-sm font-bold flex items-center gap-1">
+                                AI 協調中心 <span class="bg-white/20 text-[10px] px-1.5 py-0.5 rounded uppercase tracking-wider font-semibold ml-1">建議</span>
+                            </span>
+                        </div>
+                        <button class="text-white/70 hover:text-white transition-colors">
+                            <i class="fa-solid fa-times text-sm"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- AI Content -->
+                    <div class="p-3.5">
+                        <div class="text-[14px] text-ai-text leading-relaxed">
+                            <p class="mb-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i>偵測到溝通分歧。</p>
+                            <ul class="space-y-1 mb-3 text-[13.5px] bg-white/50 p-2.5 rounded-lg border border-ai-border/50">
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-briefcase mt-1 text-red-400 text-[11px]"></i>
+                                    <span><strong>業務部 (Alex)</strong> 的優先考量是 <span class="text-red-600 font-medium">「客戶保留率」</span> (公司目標 A)。</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-server mt-1 text-blue-400 text-[11px]"></i>
+                                    <span><strong>研發部 (Ben)</strong> 的優先考量是 <span class="text-blue-600 font-medium">「系統穩定性」</span> (部門目標 B)。</span>
+                                </li>
+                            </ul>
+                            <p class="font-medium flex items-start gap-1.5">
+                                <i class="fa-solid fa-lightbulb mt-0.5 text-amber-500"></i>
+                                <span><strong>建議：</strong> 研發部是否能在星期五前為客戶提供一個可運作的 Demo，並將正式發布安排在下週三？這能同時兼顧緊急性與安全性。</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Actions -->
+                    <div class="p-3 bg-white/40 border-t border-ai-border/30 flex gap-2">
+                        <button class="flex-1 bg-ai-btn hover:bg-ai-btnHover text-white text-[13px] font-semibold py-2 px-3 rounded-lg shadow-sm transition-all flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                            <i class="fa-regular fa-circle-check"></i> 接受建議
+                        </button>
+                        <button class="flex-1 bg-white hover:bg-gray-50 border border-ai-border text-ai-text text-[13px] font-semibold py-2 px-3 rounded-lg shadow-sm transition-all flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                            <i class="fa-solid fa-rotate"></i> 尋求其他方案
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message 3: Alex (Sales) Resolution -->
+            <div class="flex items-start gap-2.5">
+                <img src="https://ui-avatars.com/api/?name=Alex+Sales&background=E55353&color=fff&rounded=true" alt="Alex" class="w-10 h-10 rounded-full shadow-sm select-none">
+                <div class="flex flex-col max-w-[75%]">
+                    <span class="text-xs text-white/90 mb-1 ml-1 font-medium drop-shadow-sm">業務部 - Alex</span>
+                    <div class="relative bg-line-msgLeft text-[#111111] px-3.5 py-2.5 rounded-[18px] rounded-tl-sm shadow-sm msg-left text-[15px] leading-snug">
+                        展示 Demo 應該可行。Ben，我們可以試試看嗎？
+                    </div>
+                    <span class="text-[10px] text-white/70 ml-1 mt-1 font-medium">上午 10:17</span>
+                </div>
+            </div>
+
+            <!-- Message 4: Ben (R&D) Resolution -->
+            <div class="flex items-start gap-2.5">
+                <img src="https://ui-avatars.com/api/?name=Ben+Dev&background=3399FF&color=fff&rounded=true" alt="Ben" class="w-10 h-10 rounded-full shadow-sm select-none">
+                <div class="flex flex-col max-w-[75%]">
+                    <span class="text-xs text-white/90 mb-1 ml-1 font-medium drop-shadow-sm">研發部 - Ben</span>
+                    <div class="relative bg-line-msgLeft text-[#111111] px-3.5 py-2.5 rounded-[18px] rounded-tl-sm shadow-sm msg-left text-[15px] leading-snug">
+                        可以，我可以凍結一個 Demo 分支。我們就這麼做吧。
+                    </div>
+                    <span class="text-[10px] text-white/70 ml-1 mt-1 font-medium">上午 10:18</span>
+                </div>
+            </div>
+
+            <!-- Bottom spacing hack so content isn't under the input bar -->
+            <div class="h-2"></div>
+
+        </main>
+
+        <!-- Bottom Input Bar -->
+        <footer class="bg-[#F5F5F5] border-t border-gray-300 px-3 py-2 flex items-end gap-2 shrink-0 pb-safe">
+            <button class="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors shrink-0 outline-none">
+                <i class="fa-solid fa-plus text-xl"></i>
+            </button>
+            
+            <div class="flex-1 bg-white border border-gray-300 rounded-2xl min-h-[36px] max-h-[100px] flex items-center px-3 py-1.5 mb-0.5 relative">
+                <textarea rows="1" class="w-full bg-transparent outline-none resize-none text-[15px] text-gray-800 placeholder-gray-400 overflow-hidden break-words m-0 p-0 leading-tight" placeholder="輸入訊息"></textarea>
+                <div class="flex items-center gap-2 text-gray-400 absolute right-3 bottom-1.5">
+                    <button class="hover:text-gray-600 outline-none transition-colors"><i class="fa-regular fa-face-smile text-[20px]"></i></button>
+                </div>
+            </div>
+
+            <button class="w-9 h-9 flex items-center justify-center text-[#7494C0] hover:text-[#5e7ca6] transition-colors shrink-0 outline-none">
+                <i class="fa-solid fa-microphone text-[20px]"></i>
+            </button>
+        </footer>
+
+    </div>
+
+    <script>
+        // Auto-resize textarea logic (simple implementation)
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            if(this.value.trim() !== "") {
+                // Show send icon instead of mic, logic not fully implemented structurally here to save space
+            }
+        });
+        
+        // Scroll to bottom on load
+        const chatArea = document.querySelector('main');
+        chatArea.scrollTop = chatArea.scrollHeight;
+    </script>
+</body>
+</html>
